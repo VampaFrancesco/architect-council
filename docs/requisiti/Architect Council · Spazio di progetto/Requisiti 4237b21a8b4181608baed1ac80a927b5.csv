@@ -1,0 +1,27 @@
+﻿Nome,Attività,Criterio di accettazione,Decisioni,Priorità,Responsabile,Stato,Tipo
+Modello da duplicare · Requisito,,,,,,,
+FR12 · Revisione dell’architetto,,Sono disponibili i tre esiti e la registrazione della motivazione.,,P1,,Proposto,Funzionale
+FR13 · Decisione finale umana,,La decisione umana aggiorna lo stato finale dell’ADR.,,P1,,Proposto,Funzionale
+FR9 · ADR prodotto dal Chair,,L’ADR generato include tutti i campi specificati.,,P1,,Proposto,Funzionale
+FR3 · Personalità degli agenti,,Ogni agente espone la personalità assegnata.,ADR001 · Perché gli agenti devono ragionare in parallelo? (Decisioni%20architetturali/ADR001%20%C2%B7%20Perch%C3%A9%20gli%20agenti%20devono%20ragionare%20in%20par%204237b21a8b4181b8815ff63b9b8f58e0.csv),P1,,Proposto,Funzionale
+FR14 · Memoria delle decisioni,,Una sessione futura utilizza la scelta motivata già registrata.,,P1,,Proposto,Funzionale
+FR7 · Limite dei giri e arresto anticipato,,Si verificano sia lo stop anticipato sia il limite configurato.,ADR002 · Perché il Chair rimanda il messaggio al sistema? (Decisioni%20architetturali/ADR002%20%C2%B7%20Perch%C3%A9%20il%20Chair%20rimanda%20il%20messaggio%20al%20s%204237b21a8b418144a868f86363e2e285.csv),P0,,Proposto,Funzionale
+FR10 · Base di conoscenza e citazioni,,Tutte le citazioni si risolvono in documenti della base condivisa.,,P0,,Proposto,Funzionale
+FR4 · Proposte iniziali indipendenti,,Le richieste del primo giro escludono le proposte degli altri.,ADR001 · Perché gli agenti devono ragionare in parallelo? (Decisioni%20architetturali/ADR001%20%C2%B7%20Perch%C3%A9%20gli%20agenti%20devono%20ragionare%20in%20par%204237b21a8b4181b8815ff63b9b8f58e0.csv),P0,,Proposto,Funzionale
+FR6 · Critica anonima tra agenti,,Nel giro di critica le proposte ricevute dagli agenti sono anonime.,ADR002 · Perché il Chair rimanda il messaggio al sistema? (Decisioni%20architetturali/ADR002%20%C2%B7%20Perch%C3%A9%20il%20Chair%20rimanda%20il%20messaggio%20al%20s%204237b21a8b418144a868f86363e2e285.csv),P0,,Proposto,Funzionale
+FR1 · Creazione della sessione,,"Creando una sessione si ritrovano problema, requisiti e vincoli inseriti.",,P0,,Proposto,Funzionale
+FR15 · Dibattito in diretta,,"La vista live mostra autore, destinatario della replica e fonte.",,P1,,Proposto,Funzionale
+FR5 · Contenuto della proposta,,La proposta restituisce tutti e sei gli elementi indicati.,,P0,,Proposto,Funzionale
+FR11 · Caricamento dei documenti,,Un documento caricato dall’utente diventa consultabile dagli agenti.,,P1,,Proposto,Funzionale
+FR8 · Gestione del disaccordo,,Uno stallo genera una scelta esplicitamente attribuita al Chair o un rinvio all’umano.,ADR002 · Perché il Chair rimanda il messaggio al sistema? (Decisioni%20architetturali/ADR002%20%C2%B7%20Perch%C3%A9%20il%20Chair%20rimanda%20il%20messaggio%20al%20s%204237b21a8b418144a868f86363e2e285.csv),P1,,Proposto,Funzionale
+FR2 · Diversità delle famiglie LLM,,Sono configurati almeno tre agenti su tre famiglie di modelli distinte.,ADR001 · Perché gli agenti devono ragionare in parallelo? (Decisioni%20architetturali/ADR001%20%C2%B7%20Perch%C3%A9%20gli%20agenti%20devono%20ragionare%20in%20par%204237b21a8b4181b8815ff63b9b8f58e0.csv),P0,,Proposto,Funzionale
+NFR10 · Terminazione del dibattito,,Test con agenti che non sono mai d'accordo,,P0,,Proposto,Non funzionale
+FR16 · Consultazione ed esportazione dello storico,,Una sessione conclusa si può consultare ed esportare.,,P2,,Proposto,Funzionale
+FR17 · Consumo di token,,L’utente può vedere il consumo di token.,,P2,,Proposto,Funzionale
+NFR11 · Tolleranza ai guasti dei modelli,,Test con un LLM finto che dà sempre errore,,P1,,Proposto,Non funzionale
+NFR6 · Sostituibilità degli agenti,,Demo: si aggiunge un 4° agente al volo,,P1,,Proposto,Non funzionale
+NFR1 · Schema tipizzato,,Il 100% dei messaggi supera la validazione,,P0,,Proposto,Non funzionale
+NFR19 · Equità del dibattito e validità sperimentale,,Controllo dei log e dello split del benchmark,,P0,,Proposto,Non funzionale
+NFR2 · Tracciabilità dei messaggi,,Test automatico sullo storico: nessun campo mancante,,P0,,Proposto,Non funzionale
+NFR28 · Setup con Docker Compose,,Lo prova un compagno che non ha mai visto il progetto,,P1,,Proposto,Non funzionale
+NFR3 · Latenza della vista live,,Un messaggio appare a schermo entro 1 s,,P1,,Proposto,Non funzionale
