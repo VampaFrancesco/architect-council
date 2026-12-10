@@ -1,0 +1,44 @@
+/* Stile provvisorio dello scheletro: verrà sostituito quando si disegna la UI vera. */
+:root {
+  --text: #374151;
+  --text-h: #111827;
+  --bg: #ffffff;
+  --ok: #15803d;
+  --wait: #a16207;
+  --ko: #b91c1c;
+
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #d1d5db;
+    --text-h: #f9fafb;
+    --bg: #111827;
+    --ok: #4ade80;
+    --wait: #facc15;
+    --ko: #f87171;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1 {
+  color: var(--text-h);
+  margin: 0 0 0.5rem;
+}
+
+.status-ok strong { color: var(--ok); }
+.status-wait strong { color: var(--wait); }
+.status-ko strong { color: var(--ko); }

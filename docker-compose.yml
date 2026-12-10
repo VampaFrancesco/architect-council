@@ -1,0 +1,46 @@
+# Architect Council: avvio completo con `docker compose up --build` (NFR28, ADR007).
+# Le porte sono pubblicate solo su 127.0.0.1: l'app è raggiungibile solo da questo computer.
+
+services:
+  db:
+    # PostgreSQL con l'estensione pgvector già installata (ADR004)
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: council
+      POSTGRES_USER: council
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-council}
+    ports:
+      - "127.0.0.1:5432:5432"   # così si può usare il DB anche col backend avviato fuori da Docker
+    volumes:
+      - db-data:/var/lib/postgresql/data   # i dati restano anche dopo `docker compose down`
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U council -d council"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Usate quando il backend avrà la persistenza (issue #4)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/council
+      SPRING_DATASOURCE_USERNAME: council
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-council}
+    env_file:
+      - path: .env      # chiavi API degli LLM: copiare .env.example in .env
+        required: false
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3000:80"   # l'app si apre su http://localhost:3000
+
+volumes:
+  db-data:

@@ -25,3 +25,4 @@ Chiunque può modificare un ADR. Se una scelta cambia, si aggiorna il file oppur
 | [ADR005](ADR005-connettore-multi-llm.md) | Connettore multi-LLM con Spring AI dietro un'interfaccia nostra | Proposto | FR2, FR17, NFR6, NFR11 |
 | [ADR006](ADR006-frontend.md) | Tecnologia del frontend: React + Vite | Accettato | FR15, NFR3, NFR28 |
 | [ADR007](ADR007-esecuzione-in-locale.md) | Webapp eseguita in locale con Docker Compose (non pubblicata online) | Accettato | FR15, NFR3, NFR28, privacy |
+| [ADR008](ADR008-scheletro-del-progetto.md) | Scheletro: TypeScript, nginx come proxy, una sola origine | Proposto | NFR1, NFR3, NFR28 |
