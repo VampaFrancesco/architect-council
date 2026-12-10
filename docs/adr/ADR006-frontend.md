@@ -1,6 +1,6 @@
 # ADR006 · Tecnologia del frontend
 
-**Stato:** Da decidere (il team deve scegliere tra A e B)
+**Stato:** Accettato (2026-12-10): **A. React + Vite**
 **Requisiti:** FR1, FR11, FR12, FR13, FR15 (dibattito in diretta), FR16, FR17, NFR3 (messaggio a schermo entro 1 s), NFR28 (setup < 10 min)
 **Data:** 2026-12-09
 
@@ -24,7 +24,9 @@ La vista live è la parte più impegnativa ed è quella che pesa di più nella s
 
 ## Scelta e motivazione
 
-**Da decidere.** Raccomandazione: la scelta dipende dalle competenze del team.
+**Decisione del team (2026-12-10): A, React + Vite.** Il frontend ha un responsabile dedicato (area 4 di [user-stories.md](../user-stories.md)). La vista live del dibattito è un criterio di valutazione, quindi conviene la tecnologia che gestisce meglio un'interfaccia che si aggiorna in continuo.
+
+I criteri usati per scegliere tra le due opzioni:
 
 - **A (React + Vite)** se almeno una persona conosce già JavaScript o TypeScript. È più adatta a una vista live ricca e regge meglio la crescita dell'interfaccia (storico, export, grafici dei token).
 - **B (Thymeleaf + HTMX)** se il team conosce solo Java e vuole arrivare prima a una demo funzionante. È la più semplice per NFR28.
