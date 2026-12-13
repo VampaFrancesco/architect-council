@@ -73,6 +73,14 @@ Il frontend in sviluppo inoltra le chiamate `/api` al backend su `localhost:8080
 | `cd frontend && npm run lint` | Controllo del codice del frontend |
 | `docker compose logs -f backend` | Log del backend in Docker |
 
+## Come lavoriamo
+
+- **Niente pull request:** si lavora e si fa push direttamente su `main`, oppure su un proprio branch da unire a `main` quando si vuole.
+- **Prima del push**, controllare che `main` resti funzionante: `./mvnw test` nel backend, `npm run build` nel frontend.
+- **Le issue** si chiudono scrivendo `Closes #<numero>` nel messaggio di commit.
+- **Ogni scelta tecnica** (libreria, pattern, struttura) va motivata in un ADR in `docs/adr/`.
+- **Mai mettere chiavi API o password nel repo:** vanno nel file `.env`, che git ignora.
+
 ## Struttura
 
 ```text
