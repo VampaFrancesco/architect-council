@@ -27,3 +27,4 @@ Chiunque può modificare un ADR. Se una scelta cambia, si aggiorna il file oppur
 | [ADR007](ADR007-esecuzione-in-locale.md) | Webapp eseguita in locale con Docker Compose (non pubblicata online) | Accettato | FR15, NFR3, NFR28, privacy |
 | [ADR008](ADR008-scheletro-del-progetto.md) | Scheletro: TypeScript, nginx come proxy, una sola origine | Proposto | NFR1, NFR3, NFR28 |
 | [ADR009](ADR009-formato-messaggi-dibattito.md) | Formato e validazione dei messaggi del dibattito | Proposto | NFR1, NFR2, FR5 |
+| [ADR010](ADR010-controlli-automatici-ci.md) | Test e build automatici a ogni push | Proposto | NFR1, NFR2, NFR28 |

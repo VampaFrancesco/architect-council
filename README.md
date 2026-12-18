@@ -82,6 +82,7 @@ Il frontend in sviluppo inoltra le chiamate `/api` al backend su `localhost:8080
 
 - **Niente pull request:** si lavora e si fa push direttamente su `main`, oppure su un proprio branch da unire a `main` quando si vuole.
 - **Prima del push**, controllare che `main` resti funzionante: `./mvnw test` nel backend, `npm run build` nel frontend.
+- **Dopo il push**, il [workflow CI](.github/workflows/ci.yml) esegue i test del backend con Java 21 e la build del frontend con Node 22. I risultati sono nella scheda **Actions** di GitHub.
 - **Le issue** si chiudono scrivendo `Closes #<numero>` nel messaggio di commit.
 - **Ogni scelta tecnica** (libreria, pattern, struttura) va motivata in un ADR in `docs/adr/`.
 - **Mai mettere chiavi API o password nel repo:** vanno nel file `.env`, che git ignora.
