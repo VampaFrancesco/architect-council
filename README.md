@@ -28,17 +28,20 @@ Se Docker restituisce errori di `input/output error`, oppure dice che un'immagin
 ```bash
 git clone https://github.com/VampaFrancesco/architect-council.git
 cd architect-council
-cp .env.example .env        # poi inserire le chiavi API degli LLM
-docker compose up --build
+docker compose up --build --wait
 ```
 
-Poi aprire **http://localhost:3000**.
+Poi aprire **http://localhost:3001**. Compose avvia i servizi in background e aspetta che siano pronti.
 
-| Servizio | Indirizzo | Cosa contiene |
+| Servizio | Indirizzo predefinito | Variabile in `.env` |
 | :-- | :-- | :-- |
-| frontend | http://localhost:3000 | L'interfaccia web (React) |
-| backend | http://localhost:8080 | Le API (Spring Boot) |
-| db | localhost:5432 | PostgreSQL + pgvector |
+| Frontend React | http://localhost:3001 | `COUNCIL_FRONTEND_PORT` |
+| Backend Spring Boot | http://localhost:8080 | `COUNCIL_BACKEND_PORT` |
+| PostgreSQL + pgvector | localhost:5432 | `COUNCIL_DB_PORT` |
+
+Se una porta è occupata, imposta quella del servizio in `.env` e rilancia lo stesso comando. Se serve creare il file, usa [.env.example](.env.example) come base. Le chiavi dei provider LLM vanno aggiunte lì quando si usano i modelli reali.
+
+`docker compose ps` mostra lo stato dei servizi. Dal frontend, `/actuator/health` verifica anche che nginx riesca a raggiungere Spring Boot.
 
 Per fermare tutto: `docker compose down`. I dati del database restano salvati; per cancellarli si usa `docker compose down -v`.
 

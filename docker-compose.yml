@@ -1,5 +1,5 @@
-# Architect Council: avvio completo con `docker compose up --build` (NFR28, ADR007).
-# Le porte sono pubblicate solo su 127.0.0.1: l'app è raggiungibile solo da questo computer.
+# Architect Council: avvio completo con `docker compose up --build --wait` (NFR28, ADR008).
+# Le porte dell'host si configurano in .env e sono vincolate a 127.0.0.1.
 
 services:
   db:
@@ -10,7 +10,7 @@ services:
       POSTGRES_USER: council
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-council}
     ports:
-      - "127.0.0.1:5432:5432"   # così si può usare il DB anche col backend avviato fuori da Docker
+      - "127.0.0.1:${COUNCIL_DB_PORT:-5432}:5432"
     volumes:
       - db-data:/var/lib/postgresql/data   # i dati restano anche dopo `docker compose down`
     healthcheck:
@@ -33,14 +33,27 @@ services:
       - path: .env      # chiavi API degli LLM: copiare .env.example in .env
         required: false
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:${COUNCIL_BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
 
   frontend:
     build: ./frontend
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+        restart: true
     ports:
-      - "127.0.0.1:3000:80"   # l'app si apre su http://localhost:3000
+      - "127.0.0.1:${COUNCIL_FRONTEND_PORT:-3001}:80"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--output-document=/dev/null", "http://127.0.0.1/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   db-data:
