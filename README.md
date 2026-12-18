@@ -52,15 +52,17 @@ Regola pratica: se non lo pubblicheresti su un sito pubblico, non mandarlo al co
 
 ## Sviluppo
 
-Durante lo sviluppo conviene usare Docker solo per il database e avviare backend e frontend a mano, così il riavvio è veloce e funziona il debug.
+Durante lo sviluppo conviene usare Docker solo per il database e avviare backend e frontend a mano, così il riavvio è veloce e funziona il debug. Esegui ciascun comando dalla radice del repository e usa due terminali separati per backend e frontend.
 
 ```bash
 docker compose up -d db                # 1. solo il database, in background
 
 cd backend && ./mvnw spring-boot:run   # 2. backend su http://localhost:8080
 
-cd frontend && npm install && npm run dev   # 3. frontend su http://localhost:5173
+cd frontend && npm ci && npm run dev   # 3. frontend su http://localhost:5173
 ```
+
+In IntelliJ IDEA, importa `backend/pom.xml` come progetto Maven.
 
 Il frontend in sviluppo inoltra le chiamate `/api` al backend su `localhost:8080`, quindi non serve configurare nulla ([ADR008](docs/adr/ADR008-scheletro-del-progetto.md)).
 
@@ -84,11 +86,21 @@ Il frontend in sviluppo inoltra le chiamate `/api` al backend su `localhost:8080
 ## Struttura
 
 ```text
-backend/      Spring Boot: motore del dibattito, agenti, API
-frontend/     React + Vite: interfaccia web e vista live
-docs/         Requisiti, architettura, ADR, user story
-evaluation/   Benchmark ed esperimenti A e B (in arrivo)
+backend/                Spring Boot
+├── pom.xml             Configurazione Maven
+└── src/
+    ├── main/java/      Sorgenti Java
+    ├── main/resources/ Configurazione e risorse
+    └── test/java/      Test del backend
+frontend/               React + Vite
+├── package.json        Dipendenze e comandi npm
+├── src/                Sorgenti React
+└── public/             File statici
+docs/                   Requisiti, architettura, ADR, user story
+docker-compose.yml      Avvio dei servizi in locale
 ```
+
+La cartella `evaluation/` è prevista per il benchmark e gli esperimenti A e B.
 
 ## Documentazione
 
